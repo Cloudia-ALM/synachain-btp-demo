@@ -1,0 +1,4 @@
+# Einheitliche Zeilenenden (LF), da BAS/Cloud Foundry unter Linux laufen
+* text=auto eol=lf
+*.png binary
+*.webp binary

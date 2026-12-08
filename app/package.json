@@ -1,0 +1,13 @@
+{
+  "name": "synachain-hello",
+  "version": "0.1.0",
+  "description": "Hello-World-Demo für SAP BTP Cloud Foundry",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

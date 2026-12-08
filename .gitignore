@@ -1,0 +1,7 @@
+node_modules/
+mta_archives/
+*.mtar
+.env
+default-env.json
+.DS_Store
+Thumbs.db

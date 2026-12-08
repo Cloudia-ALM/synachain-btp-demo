@@ -1,0 +1,15 @@
+# Deployment-Beschreibung für Cloud Foundry (cf push).
+# Aufruf im Projektordner: cf push
+applications:
+  - name: synachain-hello
+    path: app
+    memory: 128M
+    disk_quota: 256M
+    instances: 1
+    buildpacks:
+      - nodejs_buildpack
+    health-check-type: http
+    health-check-http-endpoint: /health
+    # Ergibt die URL https://synachain-hello-dev.cfapps.eu22.hana.ondemand.com
+    routes:
+      - route: synachain-hello-dev.cfapps.eu22.hana.ondemand.com
