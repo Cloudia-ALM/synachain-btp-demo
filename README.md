@@ -41,3 +41,4 @@ cf logs synachain-hello --recent
 ## Dokumentation
 
 - [BTP-Setup-Protokoll](docs/01-btp-setup.md)
+- [Deployment-Protokoll](docs/02-deployment.md)
