@@ -5,14 +5,14 @@ Vorlagen) steht in `../CLAUDE.md` und gilt hier vollständig. Vorlagen: `../temp
 
 ## Projekt
 
-| | |
-|---|---|
-| Repository | `https://github.com/Cloudia-ALM/synachain-btp-demo` |
-| Anwendung | `synachain-hello` (Node.js, ohne npm-Abhängigkeiten, Code in `app/`) |
-| App-URL | `https://synachain-hello-dev.cfapps.eu22.hana.ondemand.com` |
-| Health-Check | `/health` |
-| Cloud Foundry | API `https://api.cf.eu22.hana.ondemand.com`, Org `Synaworks GmbH_synachain-dev`, Space `dev` |
-| Cloud-ALM-Projekt | `[NAME DES CLOUD-ALM-PROJEKTS]` |
+|                   |                                                                                              |
+| ----------------- | -------------------------------------------------------------------------------------------- |
+| Repository        | `https://github.com/Cloudia-ALM/synachain-btp-demo`                                          |
+| Anwendung         | `synachain-hello` (Node.js, ohne npm-Abhängigkeiten, Code in `app/`)                         |
+| App-URL           | `https://synachain-hello-dev.cfapps.eu22.hana.ondemand.com`                                  |
+| Health-Check      | `/health`                                                                                    |
+| Cloud Foundry     | API `https://api.cf.eu22.hana.ondemand.com`, Org `Synaworks GmbH_synachain-dev`, Space `dev` |
+| Cloud-ALM-Projekt | S/4 Einführung Synaworks (Sandbox)                                                           |
 
 ## Ablage der Prozessartefakte
 
