@@ -18,6 +18,8 @@ Vorlagen) steht in `../CLAUDE.md` und gilt hier vollständig. Vorlagen: `../temp
 
 - Funktionale Spezifikationen: `docs/specs/<ID>-<kurzname>.md`
 - Technische Dokumentation: `docs/tech/<ID>-<kurzname>.md`
+- Testfälle: `docs/tests/<REQ-ID>-testfall-<kurzname>.json` als Quelle, daraus die Upload-Datei
+  `.xlsx` mit `..\tools\new-testcases-xlsx.ps1` (siehe `../CLAUDE.md`, „Testfälle per Excel“)
 - Lösungsdokumentation (Ist-Zustand): `docs/solution/synachain-hello.md`,
   abgeglichen mit dem Bibliothekselement „synachain-hello“ in Cloud ALM
   (Bibliothekstyp Anwendung, Elementtyp „Benutzerdefinierte Erweiterung“, ID 15-1)
