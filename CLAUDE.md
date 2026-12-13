@@ -30,6 +30,7 @@ Vorlagen) steht in `../CLAUDE.md` und gilt hier vollständig. Vorlagen: `../temp
 ```bash
 cd app
 npm start        # http://localhost:8080
+npm test         # Unit-Tests mit node --test
 ```
 
 ## Deployment
@@ -38,13 +39,13 @@ Bisher wird aus dem BAS Dev Space `synachain_demo` deployt (Repo dort per Pull a
 
 ```bash
 cf login -a https://api.cf.eu22.hana.ondemand.com --sso
-cf push          # im Projektordner, liest manifest.yml
+./deploy.sh      # im Projektordner: erzeugt app/build-info.json, dann cf push
 cf app synachain-hello
 ```
 
 Offener Punkt: Deployment auch lokal mit der cf-CLI oder später per GitHub Actions.
-Bis das geklärt ist, nach dem Merge den Nutzer bitten, in BAS zu pullen und `cf push` auszuführen,
-und anschließend die URL prüfen.
+Bis das geklärt ist, nach dem Merge den Nutzer bitten, in BAS zu pullen und `./deploy.sh` auszuführen,
+und anschließend `/info.json` prüfen: `commit` muss dem gemergten Stand auf `main` entsprechen.
 
 ## Hinweis Stack
 
