@@ -6,9 +6,12 @@ Technische Demo: eine minimale Node.js-App auf SAP BTP (Cloud Foundry), die spä
 
 ```
 app/            Node.js-App (ohne npm-Abhängigkeiten)
-  server.js     HTTP-Server: "/" liefert eine Hallo-Seite, "/health" den Status
-  package.json  Startskript für den Node.js-Buildpack
+  server.js     HTTP-Server: "/" Hallo-Seite, "/info" und "/info.json" Version und Deploy-Stand, "/health" Status
+  info.js       Version, Commit-Stand und Deploy-Zeitpunkt (aus package.json und build-info.json)
+  package.json  Start- und Testskript für den Node.js-Buildpack
+  test/         Unit-Tests (node --test)
 manifest.yml    Deployment-Beschreibung für `cf push`
+deploy.sh       Deployment: erzeugt app/build-info.json und ruft `cf push` auf
 docs/           Projektdokumentation und Screenshots
 ```
 
@@ -27,13 +30,14 @@ docs/           Projektdokumentation und Screenshots
 ```bash
 cd app
 npm start        # http://localhost:8080
+npm test         # Unit-Tests
 ```
 
 ## Deployen
 
 ```bash
 cf login -a https://api.cf.eu22.hana.ondemand.com --sso
-cf push          # im Projektordner, liest manifest.yml
+./deploy.sh      # im Projektordner: schreibt Commit und Zeitpunkt nach app/build-info.json, dann cf push
 cf apps          # Status und URL anzeigen
 cf logs synachain-hello --recent
 ```

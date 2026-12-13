@@ -1,0 +1,42 @@
+{
+  "testCases": [
+    {
+      "name": "3-660 Info-Seite nach Deployment prüfen",
+      "status": "In Preparation",
+      "priority": "Medium",
+      "references": [
+        { "name": "Spezifikation 3-660 (Git)", "url": "https://github.com/Cloudia-ALM/synachain-btp-demo/blob/main/docs/specs/3-660-info-seite.md" },
+        { "name": "Pull Request #3 (Feature 6-4)", "url": "https://github.com/Cloudia-ALM/synachain-btp-demo/pull/3" }
+      ],
+      "owner": "",
+      "tags": ["synachain-hello", "3-660"],
+      "activities": [
+        {
+          "title": "Info-Seite aufrufen und Angaben prüfen",
+          "targetName": "synachain-hello",
+          "targetUrl": "https://synachain-hello-dev.cfapps.eu22.hana.ondemand.com",
+          "actions": [
+            { "title": "Vorbedingung prüfen", "instructions": "Sicherstellen, dass PR #3 (Feature 6-4) nach main gemergt ist und in BAS main gepullt sowie ./deploy.sh ausgeführt wurde. Zeitpunkt aus der Ausgabe „Build-Info: …“ notieren.", "expected": "Deployment ist erfolgreich; die Ausgabe von deploy.sh zeigt Commit, „lokale Änderungen: false“ und den Deploy-Zeitpunkt.", "evidence": false },
+            { "title": "Info-Seite öffnen (T7)", "instructions": "Startseite https://synachain-hello-dev.cfapps.eu22.hana.ondemand.com öffnen und auf „Info zur Version“ klicken.", "expected": "Die Seite /info mit der Überschrift „Info zur Version“ öffnet sich.", "evidence": false },
+            { "title": "Version prüfen (AK1, T1)", "instructions": "Zeile „Version“ ablesen und mit app/package.json auf main in GitHub vergleichen.", "expected": "Version ist 0.2.0 und stimmt mit package.json überein.", "evidence": true },
+            { "title": "Commit-Stand prüfen (AK2, T2)", "instructions": "Zeile „Commit-Stand“ ablesen und mit dem letzten Commit auf main in GitHub vergleichen.", "expected": "Der Kurz-Hash entspricht dem letzten Commit auf main. Kein Zusatz „(mit lokalen Änderungen)“.", "evidence": true },
+            { "title": "Commit-Link prüfen (AK2, T2)", "instructions": "Auf den Commit-Stand klicken.", "expected": "GitHub öffnet genau diesen Commit im Repository synachain-btp-demo.", "evidence": false },
+            { "title": "Deploy-Zeitpunkt prüfen (AK3, T3)", "instructions": "Zeile „Deploy-Zeitpunkt“ ablesen und mit dem notierten Zeitpunkt aus deploy.sh vergleichen.", "expected": "Datum und Uhrzeit stimmen auf die Minute überein; angezeigt werden deutsche Zeit mit „MEZ“ bzw. „MESZ“ und in Klammern UTC.", "evidence": true },
+            { "title": "JSON prüfen (T6)", "instructions": "https://synachain-hello-dev.cfapps.eu22.hana.ondemand.com/info.json aufrufen.", "expected": "Gültiges JSON mit name, version, commit, commitUrl, commitDirty, deployedAt; Werte wie auf der Info-Seite, commitDirty ist false.", "evidence": true },
+            { "title": "Zurück zur Startseite (T7)", "instructions": "Auf „Zur Startseite“ klicken.", "expected": "Die Startseite öffnet sich.", "evidence": false }
+          ]
+        },
+        {
+          "title": "Neues Deployment zeigt neuen Stand",
+          "targetName": "synachain-hello",
+          "targetUrl": "https://synachain-hello-dev.cfapps.eu22.hana.ondemand.com",
+          "actions": [
+            { "title": "Ausgangswerte notieren", "instructions": "Commit-Stand und Deploy-Zeitpunkt aus der ersten Aktivität notieren.", "expected": "Werte sind notiert.", "evidence": false },
+            { "title": "Erneut deployen", "instructions": "Nach dem nächsten Merge auf main in BAS pullen und erneut ./deploy.sh ausführen. (Ohne neuen Commit prüft ein zweites ./deploy.sh nur den neuen Zeitpunkt; dann im Ergebnis vermerken.)", "expected": "Das Deployment läuft erfolgreich durch.", "evidence": false },
+            { "title": "Neuen Stand prüfen (AK4, T4)", "instructions": "/info neu laden und mit den notierten Werten vergleichen.", "expected": "Commit-Stand und Deploy-Zeitpunkt haben sich geändert und entsprechen dem neuen Stand.", "evidence": true }
+          ]
+        }
+      ]
+    }
+  ]
+}

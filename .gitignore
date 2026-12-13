@@ -5,3 +5,4 @@ mta_archives/
 default-env.json
 .DS_Store
 Thumbs.db
+app/build-info.json
