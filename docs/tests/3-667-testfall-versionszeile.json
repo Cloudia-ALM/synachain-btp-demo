@@ -6,7 +6,7 @@
       "priority": "Low",
       "references": [
         { "name": "Spezifikation 3-667 (Git)", "url": "https://github.com/Cloudia-ALM/synachain-btp-demo/blob/main/docs/specs/3-667-versionszeile-startseite.md" },
-        { "name": "Pull Request (Feature 6-5)", "url": "https://github.com/Cloudia-ALM/synachain-btp-demo/pulls?q=6-5" }
+        { "name": "Pull Request #4 (Feature 6-5)", "url": "https://github.com/Cloudia-ALM/synachain-btp-demo/pull/4" }
       ],
       "owner": "",
       "tags": ["synachain-hello", "3-667"],

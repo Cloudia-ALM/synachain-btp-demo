@@ -2,7 +2,7 @@
 
 **Feature:** 6-5 · **Requirement:** 3-667 · **Spezifikation:** `docs/specs/3-667-versionszeile-startseite.md` (Cloud ALM 7-18)
 **Anwendung:** synachain-hello (15-1) · **Entwicklung:** synachain-hello - Node.js (15-2)
-**Pull Request:** wird nach dem Öffnen ergänzt
+**Pull Request:** https://github.com/Cloudia-ALM/synachain-btp-demo/pull/4
 **Version der Anwendung:** 0.3.0
 
 ## 1. Überblick
