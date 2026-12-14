@@ -1,0 +1,27 @@
+{
+  "testCases": [
+    {
+      "name": "3-667 Versionszeile auf der Startseite prüfen",
+      "status": "Prepared",
+      "priority": "Low",
+      "references": [
+        { "name": "Spezifikation 3-667 (Git)", "url": "https://github.com/Cloudia-ALM/synachain-btp-demo/blob/main/docs/specs/3-667-versionszeile-startseite.md" },
+        { "name": "Pull Request #4 (Feature 6-5)", "url": "https://github.com/Cloudia-ALM/synachain-btp-demo/pull/4" }
+      ],
+      "owner": "",
+      "tags": ["synachain-hello", "3-667"],
+      "activities": [
+        {
+          "title": "Versionszeile auf der Startseite prüfen",
+          "targetName": "synachain-hello",
+          "targetUrl": "https://synachain-hello-dev.cfapps.eu22.hana.ondemand.com",
+          "actions": [
+            { "title": "Vorbedingung prüfen", "instructions": "Sicherstellen, dass der Pull Request zu Feature 6-5 nach main gemergt ist und in BAS main gepullt sowie ./deploy.sh ausgeführt wurde.", "expected": "Deployment ist erfolgreich; deploy.sh zeigt den Commit von main und „lokale Änderungen: false“.", "evidence": false },
+            { "title": "Versionszeile prüfen (AK1, T1)", "instructions": "Startseite https://synachain-hello-dev.cfapps.eu22.hana.ondemand.com öffnen und die graue Zeile ganz unten lesen.", "expected": "Die Zeile lautet „Version 0.3.0 · Commit <Kurz-Hash>“; der Kurz-Hash entspricht dem letzten Commit auf main, ohne Zusatz „(mit lokalen Änderungen)“.", "evidence": true },
+            { "title": "Abgleich mit /info (AK2, T2)", "instructions": "Auf „Info zur Version“ klicken und Version und Commit-Stand mit der Versionszeile vergleichen.", "expected": "Version und Commit-Stand sind auf beiden Seiten gleich.", "evidence": true }
+          ]
+        }
+      ]
+    }
+  ]
+}
