@@ -37,16 +37,27 @@ ${body}
 </html>`;
 }
 
-function homePage() {
-  const info = vcap
+// Versionszeile der Startseite (Feature 6-5, Requirement 3-667), gleiche Quelle wie /info.
+function versionLine(info) {
+  let commit = UNKNOWN;
+  if (info.commit) {
+    commit = escapeHtml(info.commit);
+    if (info.commitDirty) commit += " (mit lokalen Änderungen)";
+  }
+  return `Version ${escapeHtml(info.version || UNKNOWN)} · Commit ${commit}`;
+}
+
+function homePage(info) {
+  const runtime = vcap
     ? `App: ${escapeHtml(vcap.application_name)} · Space: ${escapeHtml(vcap.space_name)} · Org: ${escapeHtml(vcap.organization_name)}`
     : "Lokal gestartet (nicht auf Cloud Foundry)";
   return page(
     "SynaChain BTP Demo",
     `  <h1>Hallo aus der SAP BTP!</h1>
   <p>Diese Seite läuft als Node.js-App in Cloud Foundry.</p>
-  <p class="meta">${info}<br>Serverzeit: ${new Date().toISOString()}</p>
-  <p><a href="/info">Info zur Version</a></p>`
+  <p class="meta">${runtime}<br>Serverzeit: ${new Date().toISOString()}</p>
+  <p><a href="/info">Info zur Version</a></p>
+  <p class="meta">${versionLine(info)}</p>`
   );
 }
 
@@ -82,7 +93,7 @@ function handler(req, res) {
   if (path === "/health") return send(res, "application/json", JSON.stringify({ status: "UP" }));
   if (path === "/info.json") return send(res, "application/json; charset=utf-8", JSON.stringify(getInfo(), null, 2));
   if (path === "/info") return send(res, "text/html; charset=utf-8", infoPage(getInfo()));
-  return send(res, "text/html; charset=utf-8", homePage());
+  return send(res, "text/html; charset=utf-8", homePage(getInfo()));
 }
 
 function createServer() {
@@ -93,4 +104,4 @@ if (require.main === module) {
   createServer().listen(port, () => console.log(`SynaChain-Demo läuft auf Port ${port}`));
 }
 
-module.exports = { createServer, infoPage };
+module.exports = { createServer, infoPage, homePage };

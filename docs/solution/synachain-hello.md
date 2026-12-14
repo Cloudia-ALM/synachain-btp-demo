@@ -2,7 +2,7 @@
 
 **Bibliothekselement:** 15-1 synachain-hello (Anwendung, Benutzerdefinierte Erweiterung)
 **Zugeordnet:** 15-2 synachain-hello - Node.js (Entwicklung)
-**Version:** v2 · **Stand:** Feature 6-4 (Anwendungsversion 0.2.0), 13.12.2026
+**Version:** v3 · **Stand:** Feature 6-5 (Anwendungsversion 0.3.0), 14.12.2026
 **Repository:** https://github.com/Cloudia-ALM/synachain-btp-demo
 
 Diese Datei beschreibt den Ist-Zustand der Anwendung. Sie wird mit jedem Feature fortgeschrieben.
@@ -34,6 +34,8 @@ Die Begrüßungsseite zeigt:
   lokal stattdessen „Lokal gestartet (nicht auf Cloud Foundry)“
 - Serverzeit im ISO-Format (UTC)
 - Link „Info zur Version“ auf `/info`
+- Versionszeile „Version <x.y.z> · Commit <Kurz-Hash>“ (ohne Link, ggf. „(mit lokalen Änderungen)“,
+  fehlende Angaben „unbekannt“); gleiche Quelle wie `/info`
 
 Die Info-Seite zeigt:
 
@@ -72,7 +74,7 @@ Es gibt keine Anmeldung, keine Datenhaltung und keine Aufrufe anderer Systeme.
 Deployment mit `./deploy.sh` im Projektordner, aktuell aus dem BAS Dev Space `synachain_demo`.
 Das Skript schreibt Commit-Stand und Deploy-Zeitpunkt nach `app/build-info.json` und ruft dann
 `cf push` auf. Prüfung danach über `/info.json`. Details: `docs/02-deployment.md`,
-`docs/tech/6-4-info-seite.md`.
+`docs/tech/6-4-info-seite.md`, `docs/tech/6-5-versionszeile.md`.
 
 Lokal starten: `cd app && npm start`, danach http://localhost:8080.
 
@@ -98,3 +100,4 @@ Lokal starten: `cd app && npm start`, danach http://localhost:8080.
 | --- | --- | --- | --- | --- |
 | v1 | 10.12.2026 | `7dcf1e9` | Erstdokumentation des Ist-Zustands | – |
 | v2 | 13.12.2026 | `a63a5ea` | Info-Seite `/info` und `/info.json`, `deploy.sh`, Unit-Tests, Version 0.2.0 | 6-4 (Requirement 3-660) |
+| v3 | 14.12.2026 | wird nach dem Merge ergänzt | Versionszeile auf der Startseite, Version 0.3.0 | 6-5 (Requirement 3-667) |
