@@ -3,11 +3,13 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { createServer, homePage } = require("../server");
 const { getInfo } = require("../info");
+const pkg = require("../package.json");
+const V = pkg.version.replace(/\./g, "\\.");
 
 test("T3: Startseite ohne Build-Info zeigt 'Commit unbekannt'", () => {
   // getInfo({}) entspricht einer fehlenden build-info.json, unabhängig von einer lokalen Datei.
   const html = homePage(getInfo({}));
-  assert.match(html, /<p class="meta">Version 0\.3\.0 · Commit unbekannt<\/p>/);
+  assert.match(html, new RegExp(`<p class="meta">Version ${V} · Commit unbekannt</p>`));
 });
 
 test("T3: Startseite liefert 200 mit Versionszeile", async () => {
@@ -16,7 +18,7 @@ test("T3: Startseite liefert 200 mit Versionszeile", async () => {
   try {
     const res = await fetch(`http://localhost:${server.address().port}/`);
     assert.equal(res.status, 200);
-    assert.match(await res.text(), /<p class="meta">Version 0\.3\.0 · Commit [^<]+<\/p>/);
+    assert.match(await res.text(), new RegExp(`<p class="meta">Version ${V} · Commit [^<]+</p>`));
   } finally {
     server.close();
   }

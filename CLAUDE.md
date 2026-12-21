@@ -27,6 +27,16 @@ Vorlagen) steht in `../CLAUDE.md` und gilt hier vollständig. Vorlagen: `../temp
   „synachain-hello - Node.js“ (Bibliothekstyp Entwicklung, ID 15-2), das der Anwendung zugeordnet ist
 - Die bestehenden Protokolle `docs/01-btp-setup.md` und `docs/02-deployment.md` bleiben unverändert.
 
+## Versionen und Änderungsliste
+
+- Jedes Feature, das deployt wird, erhöht die Version in `app/package.json` (Minor-Stelle, z. B. 0.4.0 → 0.5.0).
+- Im selben Pull Request kommt ein Eintrag in `app/changelog.json` hinzu: `version`, `date`
+  (geplanter Deploy-Tag, `JJJJ-MM-TT`), `feature`, `requirement`, `title` (Kurztitel des Requirements),
+  `pullRequest` (Nummer). Die App zeigt die Liste auf `/changes` (Feature 6-6, Requirement 3-668).
+- Die PR-Nummer vor dem Öffnen per `gh api repos/Cloudia-ALM/synachain-btp-demo/issues?state=all`
+  ermitteln (nächste freie Nummer) und nach dem Öffnen prüfen.
+- Ein Unit-Test schlägt fehl, wenn zur Version in `package.json` kein Eintrag existiert.
+
 ## Lokal testen
 
 ```bash

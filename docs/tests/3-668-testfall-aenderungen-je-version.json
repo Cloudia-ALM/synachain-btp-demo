@@ -1,0 +1,28 @@
+{
+  "testCases": [
+    {
+      "name": "3-668 Seite „Änderungen je Version“ prüfen",
+      "status": "In Preparation",
+      "priority": "Medium",
+      "references": [
+        { "name": "Spezifikation 3-668 (Git)", "url": "https://github.com/Cloudia-ALM/synachain-btp-demo/blob/main/docs/specs/3-668-aenderungen-je-version.md" },
+        { "name": "Pull Request #5 (Feature 6-6)", "url": "https://github.com/Cloudia-ALM/synachain-btp-demo/pull/5" }
+      ],
+      "owner": "",
+      "tags": ["synachain-hello", "3-668"],
+      "activities": [
+        {
+          "title": "Seite „Änderungen je Version“ prüfen",
+          "targetName": "synachain-hello",
+          "targetUrl": "https://synachain-hello-dev.cfapps.eu22.hana.ondemand.com",
+          "actions": [
+            { "title": "Vorbedingung prüfen", "instructions": "Sicherstellen, dass der Pull Request #5 zu Feature 6-6 nach main gemergt ist und in BAS main gepullt sowie ./deploy.sh ausgeführt wurde.", "expected": "Deployment ist erfolgreich; deploy.sh zeigt den Commit von main und „lokale Änderungen: false“.", "evidence": false },
+            { "title": "Link auf der Startseite (AK3, T3)", "instructions": "Startseite https://synachain-hello-dev.cfapps.eu22.hana.ondemand.com öffnen und auf den Link „Änderungen je Version“ klicken.", "expected": "Die Seite „Änderungen je Version“ (/changes) öffnet sich.", "evidence": true },
+            { "title": "Liste der Versionen prüfen (AK1, AK4, T1)", "instructions": "Die Tabelle auf /changes lesen.", "expected": "Vier Versionen, neueste oben: 0.4.0 (6-6, 3-668, #5), 0.3.0 (6-5, 3-667, #4), 0.2.0 (6-4, 3-660, #3), 0.1.0 (ohne Bezüge, „–“). Jede Zeile hat Datum und Änderung; die PR-Nummern sind Links auf GitHub.", "evidence": true },
+            { "title": "Laufende Version abgleichen (AK2, T2)", "instructions": "Die hervorgehobene Zeile auf /changes mit der Version auf „Info zur Version“ (/info) vergleichen.", "expected": "Genau die Zeile 0.4.0 ist hervorgehoben und mit „(läuft)“ markiert; /info zeigt ebenfalls Version 0.4.0.", "evidence": true }
+          ]
+        }
+      ]
+    }
+  ]
+}
