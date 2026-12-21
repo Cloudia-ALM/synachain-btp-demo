@@ -2,7 +2,7 @@
   "testCases": [
     {
       "name": "3-668 Seite „Änderungen je Version“ prüfen",
-      "status": "In Preparation",
+      "status": "Prepared",
       "priority": "Medium",
       "references": [
         { "name": "Spezifikation 3-668 (Git)", "url": "https://github.com/Cloudia-ALM/synachain-btp-demo/blob/main/docs/specs/3-668-aenderungen-je-version.md" },
